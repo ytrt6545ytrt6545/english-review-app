@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文複習小程式</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f6f7fb;color:#1c2333}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e6f0;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:5}
+header b{font-size:18px;margin-right:4px}
+button{border:1px solid #ccd3e6;background:#fff;border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer}
+button.on{background:#3457d5;color:#fff;border-color:#3457d5}
+button.primary{background:#3457d5;color:#fff;border-color:#3457d5}
+main{max-width:680px;margin:0 auto;padding:18px 14px 90px}
+.card{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 4px 24px rgba(30,40,90,.08);min-height:46vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.kicker{color:#7a83a0;font-size:14px;letter-spacing:.1em}
+.word{font-size:clamp(34px,9vw,56px);font-weight:800;margin:10px 0 2px;white-space:nowrap}
+.ipa{color:#7a83a0;font-size:18px}.mean{font-size:22px;margin:8px 0}
+.ex{font-size:20px;line-height:1.55;margin-top:14px}.exz{color:#5a637e;font-size:17px}
+.speak{font-size:22px;border:none;background:#eef1fd;width:52px;height:52px;border-radius:50%;margin:14px auto 0}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e6f0;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.nav button{flex:1;padding:12px}.page{color:#7a83a0;min-width:64px;text-align:center}
+input[type=text]{width:100%;font-size:20px;padding:12px;border:2px solid #ccd3e6;border-radius:14px;text-align:center}
+.choices{display:grid;gap:10px;margin-top:16px}.choices button{padding:14px;font-size:19px;border-radius:14px}
+.msg{min-height:28px;font-size:17px;margin-top:12px}.ok{color:#178a4c}.bad{color:#c0392b}
+.list{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.list h3{margin:4px 0}.small{color:#7a83a0;font-size:14px}
+input[type=search]{width:100%;font-size:17px;padding:11px;border:1px solid #ccd3e6;border-radius:12px;margin-bottom:14px}
+.badge{display:inline-block;background:#fdecec;color:#c0392b;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px}
+</style>
+</head>
+<body>
+<header>
+<b>英文複習</b>
+<span id="days"></span>
+<button data-view="wordbook">單字冊</button>
+<button data-view="qbook">題目冊</button>
+<button data-view="wrong">錯題 <span id="wrongN"></span></button>
+</header>
+<main id="app"></main>
+<div class="nav" id="nav" style="display:none">
+<button id="prev">← 上一頁</button><div class="page" id="page"></div><button id="next">下一頁 →</button>
+</div>
+<script>
+const DAYS=[
+{day:1,date:"2026-12-12",words:[
+{w:"time",ipa:"/taɪm/",m:"時間",ex:"What time is it?",z:"現在幾點？",kind:"主字"},
+{w:"on time",m:"準時",ex:"The bus is on time.",z:"公車很準時。",kind:"搭配詞"},
+{w:"free time",m:"空閒時間",ex:"I read in my free time.",z:"我在空閒時間看書。",kind:"搭配詞"},
+{w:"sometimes",m:"有時候",ex:"Sometimes I walk to work.",z:"我有時候走路去上班。",kind:"字族"},
+{w:"timetable",m:"時刻表",ex:"Check the timetable.",z:"查一下時刻表。",kind:"字族"},
+{w:"people",ipa:"/ˈpiː.pəl/",m:"人們",ex:"Many people like music.",z:"很多人喜歡音樂。",kind:"主字"},
+{w:"young people",m:"年輕人",ex:"Young people learn fast.",z:"年輕人學得快。",kind:"搭配詞"},
+{w:"most people",m:"大多數人",ex:"Most people are kind.",z:"大多數人很友善。",kind:"搭配詞"},
+{w:"person",m:"一個人",ex:"One person is waiting.",z:"有一個人在等。",kind:"字族"},
+{w:"personal",m:"個人的",ex:"This is my personal bag.",z:"這是我的個人包包。",kind:"字族"}]},
+{day:2,date:"2026-12-13",words:[
+{w:"way",ipa:"/weɪ/",m:"方法；路",ex:"This is a good way.",z:"這是個好方法。",kind:"主字"},
+{w:"by the way",m:"順便說一下",ex:"By the way, I am Chi.",z:"順便說一下，我是 Chi。",kind:"搭配詞"},
+{w:"on the way",m:"在路上",ex:"I am on the way home.",z:"我在回家的路上。",kind:"搭配詞"},
+{w:"always",m:"總是",ex:"She always smiles.",z:"她總是微笑。",kind:"字族"},
+{w:"away",m:"離開；遠",ex:"Go away, please.",z:"請走開。",kind:"字族"},
+{w:"day",ipa:"/deɪ/",m:"一天；日子",ex:"Have a nice day!",z:"祝你有美好的一天！",kind:"主字"},
+{w:"every day",m:"每天",ex:"I study every day.",z:"我每天學習。",kind:"搭配詞"},
+{w:"one day",m:"有一天",ex:"One day I will travel.",z:"有一天我會去旅行。",kind:"搭配詞"},
+{w:"today",m:"今天",ex:"Today is Sunday.",z:"今天是星期日。",kind:"字族"},
+{w:"daily",m:"每日的",ex:"Daily practice helps.",z:"每日練習有幫助。",kind:"字族"}]}
+];
+const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let stats=store.get("stats",{}),history=store.get("history",[]);
+const save=()=>{store.set("stats",stats);store.set("history",history);wrongN.textContent=Object.values(stats).filter(s=>s.wrong>0).length||""};
+const app=document.getElementById("app"),nav=document.getElementById("nav"),pageEl=document.getElementById("page"),wrongN=document.getElementById("wrongN");
+function speak(t){const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let view="learn",dayIdx=DAYS.length-1,pages=[],pi=0,quiz=[],qi=0,score=0,hintUsed=false,misses=0;
+const daysEl=document.getElementById("days");
+DAYS.forEach((d,i)=>{const b=document.createElement("button");b.textContent="Day "+d.day;b.onclick=()=>startDay(i);daysEl.appendChild(b)});
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
+function cloze(x){const re=new RegExp(x.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");return x.ex.replace(re,"______")}
+function weighted(pool,n){const bag=[];pool.forEach(x=>{const w=1+(stats[x.w]?.weight||0);for(let i=0;i<w;i++)bag.push(x)});const out=[];while(out.length<Math.min(n,pool.length)&&bag.length){const x=bag.splice(Math.floor(Math.random()*bag.length),1)[0];if(!out.includes(x))out.push(x)}return out}
+function startDay(i){dayIdx=i;view="learn";const d=DAYS[i];pages=[{cover:true}];d.words.forEach(x=>pages.push(x));pages.push({quizStart:true});pi=0;render()}
+function record(x,ans,ok,mode){const s=stats[x.w]??={wrong:0,weight:0,right:0};if(ok){s.right++;s.weight=Math.max(s.wrong>0?1:0,s.weight-1)}else{s.wrong++;s.weight+=3}stats[x.w]=s;
+history.push({date:new Date().toISOString().slice(0,10),ex:x.ex,answer:x.w,yours:ans,ok,hint:hintUsed,mode});save()}
+function render(){nav.style.display=view==="learn"?"flex":"none";
+ if(view!=="learn")return show(view);
+ const p=pages[pi];pageEl.textContent=(pi+1)+" / "+pages.length;
+ if(p.cover){const d=DAYS[dayIdx];app.innerHTML=`<div class="card"><div class="kicker">DAY ${d.day} · ${d.date}</div><div class="word">${d.words.filter(x=>x.kind==="主字").map(x=>x.w).join(" · ")}</div><p class="exz">主字各帶 2 個搭配詞、2 個字族，一頁一個，慢慢看。</p></div>`;return}
+ if(p.quizStart){app.innerHTML=`<div class="card"><div class="word">測驗時間</div><p class="exz">選單字＋打字拼字，錯過的字之後會更常出現。</p><button class="primary" style="padding:14px;font-size:18px;border-radius:14px" onclick="startQuiz()">開始測驗</button></div>`;return}
+ const s=stats[p.w];app.innerHTML=`<div class="card"><div class="kicker">${p.kind}${s?.wrong?`<span class="badge">錯過 ${s.wrong} 次</span>`:""}</div>
+ <div class="word">${p.w}</div>${p.ipa?`<div class="ipa">${p.ipa}</div>`:""}<div class="mean">${p.m}</div>
+ <button class="speak" onclick="speak('${p.w}. ${p.ex.replace(/'/g,"")}')">🔊</button>
+ <div class="ex">${p.ex}</div><div class="exz">${p.z}</div></div>`}
+function startQuiz(){view="quiz";nav.style.display="none";const today=DAYS[dayIdx].words.map(x=>({...x,day:DAYS[dayIdx].day}));
+ quiz=[...weighted(today,3).map(x=>({...x,mode:"選單字"})),...weighted(ALL,5).map(x=>({...x,mode:"打字"}))];
+ qi=0;score=0;ask()}
+function ask(){hintUsed=false;misses=0;const q=quiz[qi];
+ if(!q){app.innerHTML=`<div class="card"><div class="word">完成！</div><p class="ex">答對 ${score} / ${quiz.length}</p><p class="exz">錯題已記下，之後會更常出現。</p><button class="primary" style="padding:13px;border-radius:14px" onclick="startDay(dayIdx)">回學習頁</button></div>`;return}
+ if(q.mode==="選單字"){const opts=[q.w,...weighted(ALL.filter(x=>x.w!==q.w),3).map(x=>x.w)].sort(()=>Math.random()-.5);
+  app.innerHTML=`<div class="card"><div class="kicker">選單字 ${qi+1}/${quiz.length}</div><div class="ex">${cloze(q)}</div><div class="exz">${q.z}</div>
+  <div class="choices">${opts.map(o=>`<button onclick="answer('${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div><div class="msg" id="msg"></div></div>`}
+ else app.innerHTML=`<div class="card"><div class="kicker">打字拼字 ${qi+1}/${quiz.length}</div><div class="ex">${cloze(q)}</div><div class="exz">${q.z}</div>
+  <p><input type="text" id="ans" autocomplete="off" placeholder="打英文"></p>
+  <div style="display:flex;gap:10px"><button style="flex:1;padding:13px" onclick="hint()">提示</button>
+  <button class="primary" style="flex:2;padding:13px" onclick="answer(document.getElementById('ans').value)">送出</button></div>
+  <div class="msg" id="msg"></div></div>`;
+ const inp=document.getElementById("ans");if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==="Enter")answer(inp.value)}}}
+function hint(){hintUsed=true;const q=quiz[qi];document.getElementById("msg").textContent=`提示：${q.w[0]} 開頭，共 ${q.w.length} 個字元`}
+function answer(a){const q=quiz[qi],ok=a.trim().toLowerCase()===q.w.toLowerCase(),msg=document.getElementById("msg");
+ if(ok){record(q,a,true,q.mode);score++;msg.innerHTML=`<span class="ok">答對了！${q.ex}</span>`;speak(q.ex);setTimeout(()=>{qi++;ask()},1400)}
+ else{misses++;if(misses<2){msg.innerHTML=`<span class="bad">再試一次。提示：${q.w[0]} 開頭，共 ${q.w.length} 個字元</span>`;hintUsed=true}
+ else{record(q,a,false,q.mode);msg.innerHTML=`<span class="bad">正確答案：${q.w}。${q.ex}（已加入錯題，之後更常出現）</span>`;speak(q.ex);setTimeout(()=>{qi++;ask()},2600)}}}
+function show(v){view=v;nav.style.display="none";
+ if(v==="wordbook"){app.innerHTML=`<h2>單字冊（共 ${ALL.length} 個）</h2><input type="search" placeholder="搜尋單字或中文" oninput="filterWords(this.value)"><div id="wl"></div>`;filterWords("")}
+ if(v==="qbook"){app.innerHTML=`<h2>題目冊（共 ${history.length} 題）</h2>`+(history.length?[...history].reverse().map(h=>`<div class="list"><div class="small">${h.date} · ${h.mode} · ${h.ok?"答對":"答錯"}${h.hint?" · 用了提示":""}</div><div>${h.ex}</div><div class="small">你的答案：${h.yours||"（空白）"}　正確答案：${h.answer}</div></div>`).join(""):`<div class="list">還沒有作答紀錄，先去測驗吧。</div>`)}
+ if(v==="wrong"){const ws=ALL.filter(x=>stats[x.w]?.wrong>0).sort((a,b)=>stats[b.w].weight-stats[a.w].weight);
+  app.innerHTML=`<h2>錯題本（${ws.length} 個）</h2>`+(ws.length?ws.map(x=>`<div class="list"><h3>${x.w}<span class="badge">錯 ${stats[x.w].wrong} 次</span></h3><div>${x.m} · ${x.ex}</div><div class="small">${x.z}</div></div>`).join("")+`<button class="primary" style="width:100%;padding:14px;border-radius:14px" onclick="wrongQuiz()">複習錯題</button>`:`<div class="list">目前沒有錯題，很棒！</div>`)}}
+function filterWords(q){q=q.toLowerCase();document.getElementById("wl").innerHTML=ALL.filter(x=>!q||x.w.toLowerCase().includes(q)||x.m.includes(q))
+ .map(x=>`<div class="list"><div class="small">Day ${x.day} · ${x.date} · ${x.kind}</div><h3>${x.w} ${x.ipa||""}${stats[x.w]?.wrong?`<span class="badge">錯 ${stats[x.w].wrong} 次</span>`:""}</h3><div>${x.m}</div><div>${x.ex}</div><div class="small">${x.z}</div></div>`).join("")}
+function wrongQuiz(){view="quiz";quiz=weighted(ALL.filter(x=>stats[x.w]?.wrong>0),5).map(x=>({...x,mode:"錯題複習"}));qi=0;score=0;ask()}
+document.getElementById("prev").onclick=()=>{if(pi>0){pi--;render()}};
+document.getElementById("next").onclick=()=>{if(pi<pages.length-1){pi++;render()}};
+save();startDay(DAYS.length-1);
+</script>
+</body>
+</html>
