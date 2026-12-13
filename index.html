@@ -6,18 +6,18 @@
 <title>英文複習小程式</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#f6f7fb;color:#1c2333}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e6f0;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:5}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e6f0;padding:8px 12px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;z-index:5;overflow-x:auto;scrollbar-width:none}header::-webkit-scrollbar{display:none}header button{white-space:nowrap;padding:6px 12px;font-size:14px}#days{display:flex;gap:6px}
 header b{font-size:18px;margin-right:4px}
 button{border:1px solid #ccd3e6;background:#fff;border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer}
 button.on{background:#3457d5;color:#fff;border-color:#3457d5}
 button.primary{background:#3457d5;color:#fff;border-color:#3457d5}
-main{max-width:680px;margin:0 auto;padding:18px 14px 90px}
-.card{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 4px 24px rgba(30,40,90,.08);min-height:46vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+main{max-width:680px;margin:0 auto;padding:14px 14px 96px}
+.card{background:#fff;border-radius:24px;padding:30px 22px;box-shadow:0 4px 24px rgba(30,40,90,.08);min-height:calc(100dvh - 175px);display:flex;flex-direction:column;justify-content:center;text-align:center}.kicker{display:inline-block;align-self:center;background:#eef1fd;color:#3457d5;border-radius:999px;padding:4px 14px}
 .kicker{color:#7a83a0;font-size:14px;letter-spacing:.1em}
 .word{font-size:clamp(34px,9vw,56px);font-weight:800;margin:10px 0 2px;white-space:nowrap}
 .ipa{color:#7a83a0;font-size:18px}.mean{font-size:22px;margin:8px 0}
 .ex{font-size:20px;line-height:1.55;margin-top:14px}.exz{color:#5a637e;font-size:17px}
-.speak{font-size:22px;border:none;background:#eef1fd;width:52px;height:52px;border-radius:50%;margin:14px auto 0}
+.speak{font-size:26px;border:none;background:#eef1fd;width:64px;height:64px;border-radius:50%;margin:18px auto 0}.speak:active{transform:scale(.94)}#bar{position:fixed;left:0;bottom:64px;height:4px;background:#3457d5;transition:width .25s;z-index:6}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e6f0;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .nav button{flex:1;padding:12px}.page{color:#7a83a0;min-width:64px;text-align:center}
 input[type=text]{width:100%;font-size:20px;padding:12px;border:2px solid #ccd3e6;border-radius:14px;text-align:center}
@@ -38,6 +38,7 @@ input[type=search]{width:100%;font-size:17px;padding:11px;border:1px solid #ccd3
 <button data-view="wrong">錯題 <span id="wrongN"></span></button>
 </header>
 <main id="app"></main>
+<div id="bar" style="width:0"></div>
 <div class="nav" id="nav" style="display:none">
 <button id="prev">← 上一頁</button><div class="page" id="page"></div><button id="next">下一頁 →</button>
 </div>
@@ -84,7 +85,7 @@ function record(x,ans,ok,mode){const s=stats[x.w]??={wrong:0,weight:0,right:0};i
 history.push({date:new Date().toISOString().slice(0,10),ex:x.ex,answer:x.w,yours:ans,ok,hint:hintUsed,mode});save()}
 function render(){nav.style.display=view==="learn"?"flex":"none";
  if(view!=="learn")return show(view);
- const p=pages[pi];pageEl.textContent=(pi+1)+" / "+pages.length;
+ const p=pages[pi];pageEl.textContent=(pi+1)+" / "+pages.length;document.getElementById("bar").style.width=((pi+1)/pages.length*100)+"%";
  if(p.cover){const d=DAYS[dayIdx];app.innerHTML=`<div class="card"><div class="kicker">DAY ${d.day} · ${d.date}</div><div class="word">${d.words.filter(x=>x.kind==="主字").map(x=>x.w).join(" · ")}</div><p class="exz">主字各帶 2 個搭配詞、2 個字族，一頁一個，慢慢看。</p></div>`;return}
  if(p.quizStart){app.innerHTML=`<div class="card"><div class="word">測驗時間</div><p class="exz">選單字＋打字拼字，錯過的字之後會更常出現。</p><button class="primary" style="padding:14px;font-size:18px;border-radius:14px" onclick="startQuiz()">開始測驗</button></div>`;return}
  const s=stats[p.w];app.innerHTML=`<div class="card"><div class="kicker">${p.kind}${s?.wrong?`<span class="badge">錯過 ${s.wrong} 次</span>`:""}</div>
@@ -118,6 +119,7 @@ function show(v){view=v;nav.style.display="none";
 function filterWords(q){q=q.toLowerCase();document.getElementById("wl").innerHTML=ALL.filter(x=>!q||x.w.toLowerCase().includes(q)||x.m.includes(q))
  .map(x=>`<div class="list"><div class="small">Day ${x.day} · ${x.date} · ${x.kind}</div><h3>${x.w} ${x.ipa||""}${stats[x.w]?.wrong?`<span class="badge">錯 ${stats[x.w].wrong} 次</span>`:""}</h3><div>${x.m}</div><div>${x.ex}</div><div class="small">${x.z}</div></div>`).join("")}
 function wrongQuiz(){view="quiz";quiz=weighted(ALL.filter(x=>stats[x.w]?.wrong>0),5).map(x=>({...x,mode:"錯題複習"}));qi=0;score=0;ask()}
+let tx=null;document.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});document.addEventListener("touchend",e=>{if(tx===null||view!=="learn")return;const dx=e.changedTouches[0].clientX-tx;if(dx<-50&&pi<pages.length-1){pi++;render()}if(dx>50&&pi>0){pi--;render()}tx=null},{passive:true});
 document.getElementById("prev").onclick=()=>{if(pi>0){pi--;render()}};
 document.getElementById("next").onclick=()=>{if(pi<pages.length-1){pi++;render()}};
 save();startDay(DAYS.length-1);
