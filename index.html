@@ -41,6 +41,7 @@ input[type=search]{width:100%;font-size:17px;padding:11px;border:1px solid #ccd3
 <div class="nav" id="nav" style="display:none">
 <button id="prev">← 上一頁</button><div class="page" id="page"></div><button id="next">下一頁 →</button>
 </div>
+<script src="audio-data.js"></script>
 <script>
 const DAYS=[
 {day:1,date:"2026-12-12",words:[
@@ -71,7 +72,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 let stats=store.get("stats",{}),history=store.get("history",[]);
 const save=()=>{store.set("stats",stats);store.set("history",history);wrongN.textContent=Object.values(stats).filter(s=>s.wrong>0).length||""};
 const app=document.getElementById("app"),nav=document.getElementById("nav"),pageEl=document.getElementById("page"),wrongN=document.getElementById("wrongN");
-function speak(t){const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+let player=null;function speak(t){const key=t.split(". ")[0].toLowerCase();if(window.AUDIO&&AUDIO[key]){if(player)player.pause();player=new Audio(AUDIO[key]);player.play();return}const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
 let view="learn",dayIdx=DAYS.length-1,pages=[],pi=0,quiz=[],qi=0,score=0,hintUsed=false,misses=0;
 const daysEl=document.getElementById("days");
 DAYS.forEach((d,i)=>{const b=document.createElement("button");b.textContent="Day "+d.day;b.onclick=()=>startDay(i);daysEl.appendChild(b)});
