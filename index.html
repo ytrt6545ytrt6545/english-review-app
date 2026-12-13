@@ -14,9 +14,9 @@ button.primary{background:#3457d5;color:#fff;border-color:#3457d5}
 main{max-width:680px;margin:0 auto;padding:14px 14px 96px}
 .card{background:#fff;border-radius:24px;padding:30px 22px;box-shadow:0 4px 24px rgba(30,40,90,.08);min-height:calc(100dvh - 175px);display:flex;flex-direction:column;justify-content:center;text-align:center}.kicker{display:inline-block;align-self:center;background:#eef1fd;color:#3457d5;border-radius:999px;padding:4px 14px}
 .kicker{color:#7a83a0;font-size:14px;letter-spacing:.1em}
-.word{font-size:clamp(44px,12vw,72px);font-weight:800;margin:10px 0 2px;white-space:nowrap}
-.ipa{color:#7a83a0;font-size:21px}.mean{font-size:28px;margin:10px 0;font-weight:600}
-.ex{font-size:27px;line-height:1.5;margin-top:18px;font-weight:600}.ex b{color:#3457d5}.exz{color:#5a637e;font-size:20px;margin-top:6px}
+.word{font-size:calc(clamp(44px,12vw,72px)*var(--fs,1));font-weight:800;margin:10px 0 2px;white-space:nowrap}
+.ipa{color:#7a83a0;font-size:21px}.mean{font-size:calc(28px*var(--fs,1));margin:10px 0;font-weight:600}
+.ex{font-size:calc(27px*var(--fs,1));line-height:1.5;margin-top:18px;font-weight:600}.ex b{color:#3457d5}.exz{color:#5a637e;font-size:calc(20px*var(--fs,1));margin-top:6px}
 .speak{font-size:26px;border:none;background:#eef1fd;width:64px;height:64px;border-radius:50%;margin:18px auto 0}.speak:active{transform:scale(.94)}#bar{position:fixed;left:0;bottom:64px;height:4px;background:#3457d5;transition:width .25s;z-index:6}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e6f0;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .nav button{flex:1;padding:12px}.page{color:#7a83a0;min-width:64px;text-align:center}
@@ -27,6 +27,7 @@ input[type=text]{width:100%;font-size:20px;padding:12px;border:2px solid #ccd3e6
 .list h3{margin:4px 0}.small{color:#7a83a0;font-size:14px}
 input[type=search]{width:100%;font-size:17px;padding:11px;border:1px solid #ccd3e6;border-radius:12px;margin-bottom:14px}
 .badge{display:inline-block;background:#fdecec;color:#c0392b;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px}
+body.dark{background:#12151f;color:#eef1f8}body.dark header,body.dark .nav{background:#1a1f2e;border-color:#2c3348}body.dark .card,body.dark .list{background:#1e2436;box-shadow:none}body.dark button{background:#242b40;color:#eef1f8;border-color:#3a435f}body.dark button.on,body.dark button.primary{background:#5b7cff;border-color:#5b7cff;color:#fff}body.dark .kicker,body.dark .speak{background:#2a3350;color:#b9c7ff}body.dark .ex b{color:#9db4ff}body.dark .exz,body.dark .small,body.dark .page,body.dark .ipa{color:#a7b0c6}body.dark input{background:#242b40;color:#eef1f8;border-color:#3a435f}
 </style>
 </head>
 <body>
@@ -36,6 +37,10 @@ input[type=search]{width:100%;font-size:17px;padding:11px;border:1px solid #ccd3
 <button data-view="wordbook">單字冊</button>
 <button data-view="qbook">題目冊</button>
 <button data-view="wrong">錯題 <span id="wrongN"></span></button>
+<button id="darkBtn" title="深色模式">🌙</button>
+<button id="autoBtn" title="翻到新卡自動發音">自動發音</button>
+<button id="fsMinus" title="字小一點">A−</button>
+<button id="fsPlus" title="字大一點">A＋</button>
 </header>
 <main id="app"></main>
 <div id="bar" style="width:0"></div>
@@ -71,6 +76,10 @@ const DAYS=[
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let stats=store.get("stats",{}),history=store.get("history",[]);
+let prefs=store.get("prefs",{dark:matchMedia("(prefers-color-scheme: dark)").matches,auto:true,fs:1});
+let unlocked=false;addEventListener("pointerdown",()=>unlocked=true,{once:true});
+function applyPrefs(){document.body.classList.toggle("dark",!!prefs.dark);document.documentElement.style.setProperty("--fs",prefs.fs);
+ darkBtn.textContent=prefs.dark?"☀️":"🌙";autoBtn.classList.toggle("on",!!prefs.auto);store.set("prefs",prefs)}
 const save=()=>{store.set("stats",stats);store.set("history",history);wrongN.textContent=Object.values(stats).filter(s=>s.wrong>0).length||""};
 const app=document.getElementById("app"),nav=document.getElementById("nav"),pageEl=document.getElementById("page"),wrongN=document.getElementById("wrongN");
 let player=null;function speak(t){const key=t.split(". ")[0].toLowerCase();if(window.AUDIO&&AUDIO[key]){if(player)player.pause();player=new Audio(AUDIO[key]);player.play();return}const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
@@ -78,6 +87,11 @@ let view="learn",dayIdx=DAYS.length-1,pages=[],pi=0,quiz=[],qi=0,score=0,hintUse
 const daysEl=document.getElementById("days");
 DAYS.forEach((d,i)=>{const b=document.createElement("button");b.textContent="Day "+d.day;b.onclick=()=>startDay(i);daysEl.appendChild(b)});
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
+darkBtn.onclick=()=>{prefs.dark=!prefs.dark;applyPrefs()};
+autoBtn.onclick=()=>{prefs.auto=!prefs.auto;applyPrefs();if(prefs.auto&&view==="learn"&&pages[pi]&&pages[pi].w)speak(pages[pi].w+". "+pages[pi].ex)};
+fsMinus.onclick=()=>{prefs.fs=Math.max(.85,Math.round((prefs.fs-.1)*10)/10);applyPrefs()};
+fsPlus.onclick=()=>{prefs.fs=Math.min(1.4,Math.round((prefs.fs+.1)*10)/10);applyPrefs()};
+applyPrefs();
 function cloze(x){const re=new RegExp(x.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");return x.ex.replace(re,"______")}
 function weighted(pool,n){const bag=[];pool.forEach(x=>{const w=1+(stats[x.w]?.weight||0);for(let i=0;i<w;i++)bag.push(x)});const out=[];while(out.length<Math.min(n,pool.length)&&bag.length){const x=bag.splice(Math.floor(Math.random()*bag.length),1)[0];if(!out.includes(x))out.push(x)}return out}
 function startDay(i){dayIdx=i;view="learn";const d=DAYS[i];pages=[{cover:true}];d.words.forEach(x=>pages.push(x));pages.push({quizStart:true});pi=0;render()}
@@ -91,7 +105,7 @@ function render(){nav.style.display=view==="learn"?"flex":"none";
  const s=stats[p.w];app.innerHTML=`<div class="card"><div class="kicker">${p.kind}${s?.wrong?`<span class="badge">錯過 ${s.wrong} 次</span>`:""}</div>
  <div class="word">${p.w}</div>${p.ipa?`<div class="ipa">${p.ipa}</div>`:""}<div class="mean">${p.m}</div>
  <button class="speak" onclick="speak('${p.w}. ${p.ex.replace(/'/g,"")}')">🔊</button>
- <div class="ex">${p.ex.replace(new RegExp('('+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<b>$1</b>')}</div><div class="exz">${p.z}</div></div>`}
+ <div class="ex">${p.ex.replace(new RegExp('('+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<b>$1</b>')}</div><div class="exz">${p.z}</div></div>`;if(prefs.auto&&unlocked)setTimeout(()=>speak(p.w+". "+p.ex),250)}
 function startQuiz(){view="quiz";nav.style.display="none";const today=DAYS[dayIdx].words.map(x=>({...x,day:DAYS[dayIdx].day}));
  quiz=[...weighted(today,3).map(x=>({...x,mode:"選單字"})),...weighted(ALL,5).map(x=>({...x,mode:"打字"}))];
  qi=0;score=0;ask()}
