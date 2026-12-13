@@ -14,9 +14,9 @@ button.primary{background:#3457d5;color:#fff;border-color:#3457d5}
 main{max-width:680px;margin:0 auto;padding:14px 14px 96px}
 .card{background:#fff;border-radius:24px;padding:30px 22px;box-shadow:0 4px 24px rgba(30,40,90,.08);min-height:calc(100dvh - 175px);display:flex;flex-direction:column;justify-content:center;text-align:center}.kicker{display:inline-block;align-self:center;background:#eef1fd;color:#3457d5;border-radius:999px;padding:4px 14px}
 .kicker{color:#7a83a0;font-size:14px;letter-spacing:.1em}
-.word{font-size:clamp(34px,9vw,56px);font-weight:800;margin:10px 0 2px;white-space:nowrap}
-.ipa{color:#7a83a0;font-size:18px}.mean{font-size:22px;margin:8px 0}
-.ex{font-size:20px;line-height:1.55;margin-top:14px}.exz{color:#5a637e;font-size:17px}
+.word{font-size:clamp(44px,12vw,72px);font-weight:800;margin:10px 0 2px;white-space:nowrap}
+.ipa{color:#7a83a0;font-size:21px}.mean{font-size:28px;margin:10px 0;font-weight:600}
+.ex{font-size:27px;line-height:1.5;margin-top:18px;font-weight:600}.ex b{color:#3457d5}.exz{color:#5a637e;font-size:20px;margin-top:6px}
 .speak{font-size:26px;border:none;background:#eef1fd;width:64px;height:64px;border-radius:50%;margin:18px auto 0}.speak:active{transform:scale(.94)}#bar{position:fixed;left:0;bottom:64px;height:4px;background:#3457d5;transition:width .25s;z-index:6}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e6f0;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .nav button{flex:1;padding:12px}.page{color:#7a83a0;min-width:64px;text-align:center}
@@ -91,7 +91,7 @@ function render(){nav.style.display=view==="learn"?"flex":"none";
  const s=stats[p.w];app.innerHTML=`<div class="card"><div class="kicker">${p.kind}${s?.wrong?`<span class="badge">錯過 ${s.wrong} 次</span>`:""}</div>
  <div class="word">${p.w}</div>${p.ipa?`<div class="ipa">${p.ipa}</div>`:""}<div class="mean">${p.m}</div>
  <button class="speak" onclick="speak('${p.w}. ${p.ex.replace(/'/g,"")}')">🔊</button>
- <div class="ex">${p.ex}</div><div class="exz">${p.z}</div></div>`}
+ <div class="ex">${p.ex.replace(new RegExp('('+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<b>$1</b>')}</div><div class="exz">${p.z}</div></div>`}
 function startQuiz(){view="quiz";nav.style.display="none";const today=DAYS[dayIdx].words.map(x=>({...x,day:DAYS[dayIdx].day}));
  quiz=[...weighted(today,3).map(x=>({...x,mode:"選單字"})),...weighted(ALL,5).map(x=>({...x,mode:"打字"}))];
  qi=0;score=0;ask()}
@@ -115,9 +115,9 @@ function show(v){view=v;nav.style.display="none";
  if(v==="wordbook"){app.innerHTML=`<h2>單字冊（共 ${ALL.length} 個）</h2><input type="search" placeholder="搜尋單字或中文" oninput="filterWords(this.value)"><div id="wl"></div>`;filterWords("")}
  if(v==="qbook"){app.innerHTML=`<h2>題目冊（共 ${history.length} 題）</h2>`+(history.length?[...history].reverse().map(h=>`<div class="list"><div class="small">${h.date} · ${h.mode} · ${h.ok?"答對":"答錯"}${h.hint?" · 用了提示":""}</div><div>${h.ex}</div><div class="small">你的答案：${h.yours||"（空白）"}　正確答案：${h.answer}</div></div>`).join(""):`<div class="list">還沒有作答紀錄，先去測驗吧。</div>`)}
  if(v==="wrong"){const ws=ALL.filter(x=>stats[x.w]?.wrong>0).sort((a,b)=>stats[b.w].weight-stats[a.w].weight);
-  app.innerHTML=`<h2>錯題本（${ws.length} 個）</h2>`+(ws.length?ws.map(x=>`<div class="list"><h3>${x.w}<span class="badge">錯 ${stats[x.w].wrong} 次</span></h3><div>${x.m} · ${x.ex}</div><div class="small">${x.z}</div></div>`).join("")+`<button class="primary" style="width:100%;padding:14px;border-radius:14px" onclick="wrongQuiz()">複習錯題</button>`:`<div class="list">目前沒有錯題，很棒！</div>`)}}
+  app.innerHTML=`<h2>錯題本（${ws.length} 個）</h2>`+(ws.length?ws.map(x=>`<div class="list"><h3>${x.w}<span class="badge">錯 ${stats[x.w].wrong} 次</span></h3><div>${x.m} · ${x.ex.replace(new RegExp('('+x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<b>$1</b>')}</div><div class="small">${x.z}</div></div>`).join("")+`<button class="primary" style="width:100%;padding:14px;border-radius:14px" onclick="wrongQuiz()">複習錯題</button>`:`<div class="list">目前沒有錯題，很棒！</div>`)}}
 function filterWords(q){q=q.toLowerCase();document.getElementById("wl").innerHTML=ALL.filter(x=>!q||x.w.toLowerCase().includes(q)||x.m.includes(q))
- .map(x=>`<div class="list"><div class="small">Day ${x.day} · ${x.date} · ${x.kind}</div><h3>${x.w} ${x.ipa||""}${stats[x.w]?.wrong?`<span class="badge">錯 ${stats[x.w].wrong} 次</span>`:""}</h3><div>${x.m}</div><div>${x.ex}</div><div class="small">${x.z}</div></div>`).join("")}
+ .map(x=>`<div class="list"><div class="small">Day ${x.day} · ${x.date} · ${x.kind}</div><h3>${x.w} ${x.ipa||""}${stats[x.w]?.wrong?`<span class="badge">錯 ${stats[x.w].wrong} 次</span>`:""}</h3><div>${x.m}</div><div>${x.ex.replace(new RegExp('('+x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<b>$1</b>')}</div><div class="small">${x.z}</div></div>`).join("")}
 function wrongQuiz(){view="quiz";quiz=weighted(ALL.filter(x=>stats[x.w]?.wrong>0),5).map(x=>({...x,mode:"錯題複習"}));qi=0;score=0;ask()}
 let tx=null;document.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});document.addEventListener("touchend",e=>{if(tx===null||view!=="learn")return;const dx=e.changedTouches[0].clientX-tx;if(dx<-50&&pi<pages.length-1){pi++;render()}if(dx>50&&pi>0){pi--;render()}tx=null},{passive:true});
 document.getElementById("prev").onclick=()=>{if(pi>0){pi--;render()}};
