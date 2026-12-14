@@ -82,7 +82,18 @@ const DAYS=[
 {w:"make sure",m:"確認",ex:"Make sure the door is closed.",z:"確認門有關好。",kind:"搭配詞"},
 {w:"make friends",m:"交朋友",ex:"It is easy to make friends here.",z:"在這裡交朋友很容易。",kind:"搭配詞"},
 {w:"maker",m:"製作者",ex:"She is a good cake maker.",z:"她是個很會做蛋糕的人。",kind:"字族"},
-{w:"made",m:"做了（make 的過去式）",ex:"I made this bag.",z:"這個包包是我做的。",kind:"字族"}]}
+{w:"made",m:"做了（make 的過去式）",ex:"I made this bag.",z:"這個包包是我做的。",kind:"字族"}]},
+{day:4,date:"2026-12-15",words:[
+{w:"know",ipa:"/noʊ/",m:"知道；認識",ex:"I know him.",z:"我認識他。",kind:"主字"},
+{w:"know how",m:"知道如何",ex:"I know how to swim.",z:"我知道怎麼游泳。",kind:"搭配詞"},
+{w:"let me know",m:"讓我知道；告訴我",ex:"Let me know your plan.",z:"告訴我你的計畫。",kind:"搭配詞"},
+{w:"knowledge",m:"知識",ex:"Knowledge is power.",z:"知識就是力量。",kind:"字族"},
+{w:"known",m:"有名的；已知的",ex:"She is a known singer.",z:"她是位有名的歌手。",kind:"字族"},
+{w:"take",ipa:"/teɪk/",m:"拿；帶",ex:"Take your time.",z:"慢慢來，不用急。",kind:"主字"},
+{w:"take a photo",m:"拍照",ex:"Can I take a photo?",z:"我可以拍照嗎？",kind:"搭配詞"},
+{w:"take care",m:"保重；小心",ex:"Take care!",z:"保重！",kind:"搭配詞"},
+{w:"mistake",m:"錯誤",ex:"It was my mistake.",z:"那是我的錯。",kind:"字族"},
+{w:"taken",m:"拿了（take 的過去分詞）",ex:"I have taken my bag.",z:"我已經拿了我的包包。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
