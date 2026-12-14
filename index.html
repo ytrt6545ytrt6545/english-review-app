@@ -71,7 +71,18 @@ const DAYS=[
 {w:"every day",m:"每天",ex:"I study every day.",z:"我每天學習。",kind:"搭配詞"},
 {w:"one day",m:"有一天",ex:"One day I will travel.",z:"有一天我會去旅行。",kind:"搭配詞"},
 {w:"today",m:"今天",ex:"Today is Sunday.",z:"今天是星期日。",kind:"字族"},
-{w:"daily",m:"每日的",ex:"Daily practice helps.",z:"每日練習有幫助。",kind:"字族"}]}
+{w:"daily",m:"每日的",ex:"Daily practice helps.",z:"每日練習有幫助。",kind:"字族"}]},
+{day:3,date:"2026-12-14",words:[
+{w:"get",ipa:"/ɡet/",m:"得到；拿到",ex:"Can I get some water?",z:"我可以拿一點水嗎？",kind:"主字"},
+{w:"get up",m:"起床",ex:"I get up at six.",z:"我六點起床。",kind:"搭配詞"},
+{w:"get home",m:"到家",ex:"I get home at seven.",z:"我七點到家。",kind:"搭配詞"},
+{w:"forget",m:"忘記",ex:"Don't forget your bag.",z:"別忘記你的包包。",kind:"字族"},
+{w:"together",m:"一起",ex:"We study together.",z:"我們一起學習。",kind:"字族"},
+{w:"make",ipa:"/meɪk/",m:"做；製作",ex:"I can make a cake.",z:"我會做蛋糕。",kind:"主字"},
+{w:"make sure",m:"確認",ex:"Make sure the door is closed.",z:"確認門有關好。",kind:"搭配詞"},
+{w:"make friends",m:"交朋友",ex:"It is easy to make friends here.",z:"在這裡交朋友很容易。",kind:"搭配詞"},
+{w:"maker",m:"製作者",ex:"She is a good cake maker.",z:"她是個很會做蛋糕的人。",kind:"字族"},
+{w:"made",m:"做了（make 的過去式）",ex:"I made this bag.",z:"這個包包是我做的。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
