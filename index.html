@@ -93,7 +93,18 @@ const DAYS=[
 {w:"take a photo",m:"拍照",ex:"Can I take a photo?",z:"我可以拍照嗎？",kind:"搭配詞"},
 {w:"take care",m:"保重；小心",ex:"Take care!",z:"保重！",kind:"搭配詞"},
 {w:"mistake",m:"錯誤",ex:"It was my mistake.",z:"那是我的錯。",kind:"字族"},
-{w:"taken",m:"拿了（take 的過去分詞）",ex:"I have taken my bag.",z:"我已經拿了我的包包。",kind:"字族"}]}
+{w:"taken",m:"拿了（take 的過去分詞）",ex:"I have taken my bag.",z:"我已經拿了我的包包。",kind:"字族"}]},
+{day:5,date:"2026-12-16",words:[
+{w:"see",ipa:"/siː/",m:"看見",ex:"I can see the sea.",z:"我看得到海。",kind:"主字"},
+{w:"see you later",m:"待會見",ex:"See you later!",z:"待會見！",kind:"搭配詞"},
+{w:"see a doctor",m:"看醫生",ex:"I need to see a doctor.",z:"我需要看醫生。",kind:"搭配詞"},
+{w:"seen",m:"看過了（see 的過去分詞）",ex:"I have seen this movie.",z:"我看過這部電影。",kind:"字族"},
+{w:"seeing",m:"看見；見面",ex:"I am seeing a friend today.",z:"我今天要見一位朋友。",kind:"字族"},
+{w:"come",ipa:"/kʌm/",m:"來",ex:"Please come here.",z:"請來這裡。",kind:"主字"},
+{w:"come home",m:"回家",ex:"I come home at six.",z:"我六點回家。",kind:"搭配詞"},
+{w:"come back",m:"回來",ex:"Please come back soon.",z:"請快點回來。",kind:"搭配詞"},
+{w:"coming",m:"來；即將到來",ex:"Winter is coming.",z:"冬天快來了。",kind:"字族"},
+{w:"become",m:"變成；成為",ex:"She wants to become a teacher.",z:"她想成為老師。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
