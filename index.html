@@ -104,7 +104,18 @@ const DAYS=[
 {w:"come home",m:"回家",ex:"I come home at six.",z:"我六點回家。",kind:"搭配詞"},
 {w:"come back",m:"回來",ex:"Please come back soon.",z:"請快點回來。",kind:"搭配詞"},
 {w:"coming",m:"來；即將到來",ex:"Winter is coming.",z:"冬天快來了。",kind:"字族"},
-{w:"become",m:"變成；成為",ex:"She wants to become a teacher.",z:"她想成為老師。",kind:"字族"}]}
+{w:"become",m:"變成；成為",ex:"She wants to become a teacher.",z:"她想成為老師。",kind:"字族"}]},
+{day:6,date:"2026-12-17",words:[
+{w:"think",ipa:"/θɪŋk/",m:"想；思考",ex:"I think so.",z:"我想是這樣。",kind:"主字"},
+{w:"think about",m:"想一想；考慮",ex:"Think about it.",z:"想一想這件事。",kind:"搭配詞"},
+{w:"think of",m:"想到",ex:"Think of a number.",z:"想一個數字。",kind:"搭配詞"},
+{w:"thought",m:"想了（think 的過去式）；想法",ex:"I thought about you.",z:"我想到了你。",kind:"字族"},
+{w:"thinking",m:"思考；想法",ex:"What are you thinking?",z:"你在想什麼？",kind:"字族"},
+{w:"say",ipa:"/seɪ/",m:"說",ex:"Please say it again.",z:"請再說一次。",kind:"主字"},
+{w:"say hello",m:"打招呼；問好",ex:"Say hello to her.",z:"向她問好。",kind:"搭配詞"},
+{w:"say sorry",m:"道歉；說對不起",ex:"Please say sorry.",z:"請說對不起。",kind:"搭配詞"},
+{w:"said",m:"說了（say 的過去式）",ex:"She said yes.",z:"她說好。",kind:"字族"},
+{w:"saying",m:"諺語；說法",ex:"I like this saying.",z:"我喜歡這句諺語。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
