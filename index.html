@@ -115,7 +115,17 @@ const DAYS=[
 {w:"say hello",m:"打招呼；問好",ex:"Say hello to her.",z:"向她問好。",kind:"搭配詞"},
 {w:"say sorry",m:"道歉；說對不起",ex:"Please say sorry.",z:"請說對不起。",kind:"搭配詞"},
 {w:"said",m:"說了（say 的過去式）",ex:"She said yes.",z:"她說好。",kind:"字族"},
-{w:"saying",m:"諺語；說法",ex:"I like this saying.",z:"我喜歡這句諺語。",kind:"字族"}]}
+{w:"saying",m:"諺語；說法",ex:"I like this saying.",z:"我喜歡這句諺語。",kind:"字族"}]},{day:7,date:"2026-12-18",words:[
+{w:"go",ipa:"/ɡoʊ/",m:"去",ex:"Let's go home.",z:"我們回家吧。",kind:"主字"},
+{w:"go to school",m:"去上學",ex:"I go to school by bus.",z:"我搭公車去上學。",kind:"搭配詞"},
+{w:"go shopping",m:"去購物",ex:"Let's go shopping.",z:"我們去購物吧。",kind:"搭配詞"},
+{w:"going",m:"去；將要",ex:"I am going home.",z:"我要回家了。",kind:"字族"},
+{w:"gone",m:"去了（go 的過去分詞）",ex:"She has gone home.",z:"她已經回家了。",kind:"字族"},
+{w:"work",ipa:"/wɜːrk/",m:"工作",ex:"I work every day.",z:"我每天工作。",kind:"主字"},
+{w:"at work",m:"在工作；上班中",ex:"Dad is at work.",z:"爸爸在上班。",kind:"搭配詞"},
+{w:"hard work",m:"辛勤的工作",ex:"Hard work brings success.",z:"努力工作帶來成功。",kind:"搭配詞"},
+{w:"worker",m:"工人；工作者",ex:"He is a good worker.",z:"他是個好員工。",kind:"字族"},
+{w:"working",m:"工作中的；運作的",ex:"The machine is working.",z:"這台機器正在運作。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
