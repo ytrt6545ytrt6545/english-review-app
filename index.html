@@ -125,7 +125,17 @@ const DAYS=[
 {w:"at work",m:"在工作；上班中",ex:"Dad is at work.",z:"爸爸在上班。",kind:"搭配詞"},
 {w:"hard work",m:"辛勤的工作",ex:"Hard work brings success.",z:"努力工作帶來成功。",kind:"搭配詞"},
 {w:"worker",m:"工人；工作者",ex:"He is a good worker.",z:"他是個好員工。",kind:"字族"},
-{w:"working",m:"工作中的；運作的",ex:"The machine is working.",z:"這台機器正在運作。",kind:"字族"}]}
+{w:"working",m:"工作中的；運作的",ex:"The machine is working.",z:"這台機器正在運作。",kind:"字族"}]},{day:8,date:"2026-12-19",words:[
+{w:"man",ipa:"/mæn/",m:"男人；人",ex:"The man is kind.",z:"那個男人很親切。",kind:"主字"},
+{w:"old man",m:"老先生；老人",ex:"The old man walks slowly.",z:"那位老先生走得很慢。",kind:"搭配詞"},
+{w:"young man",m:"年輕人",ex:"The young man is my friend.",z:"那個年輕人是我的朋友。",kind:"搭配詞"},
+{w:"men",m:"男人們（man 的複數）",ex:"Two men are here.",z:"有兩個男人在這裡。",kind:"字族"},
+{w:"human",m:"人類",ex:"Every human needs water.",z:"每個人都需要水。",kind:"字族"},
+{w:"thing",ipa:"/θɪŋ/",m:"東西；事情",ex:"This thing is heavy.",z:"這個東西很重。",kind:"主字"},
+{w:"one thing",m:"一件事",ex:"One thing is important.",z:"有一件事很重要。",kind:"搭配詞"},
+{w:"good thing",m:"好事",ex:"It is a good thing.",z:"這是一件好事。",kind:"搭配詞"},
+{w:"things",m:"東西；事情（thing 的複數）",ex:"I have many things to do.",z:"我有很多事要做。",kind:"字族"},
+{w:"anything",m:"任何東西；任何事",ex:"Do you need anything?",z:"你需要任何東西嗎？",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
