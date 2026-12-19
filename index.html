@@ -135,7 +135,17 @@ const DAYS=[
 {w:"one thing",m:"一件事",ex:"One thing is important.",z:"有一件事很重要。",kind:"搭配詞"},
 {w:"good thing",m:"好事",ex:"It is a good thing.",z:"這是一件好事。",kind:"搭配詞"},
 {w:"things",m:"東西；事情（thing 的複數）",ex:"I have many things to do.",z:"我有很多事要做。",kind:"字族"},
-{w:"anything",m:"任何東西；任何事",ex:"Do you need anything?",z:"你需要任何東西嗎？",kind:"字族"}]}
+{w:"anything",m:"任何東西；任何事",ex:"Do you need anything?",z:"你需要任何東西嗎？",kind:"字族"}]},{day:9,date:"2026-12-20",words:[
+{w:"woman",ipa:"/ˈwʊm.ən/",m:"女人；女士",ex:"The woman is a teacher.",z:"那位女士是老師。",kind:"主字"},
+{w:"young woman",m:"年輕女子",ex:"The young woman is my sister.",z:"那位年輕女子是我姊妹。",kind:"搭配詞"},
+{w:"old woman",m:"老婦人",ex:"The old woman lives near here.",z:"那位老婦人住在這附近。",kind:"搭配詞"},
+{w:"women",m:"女人們（woman 的複數）",ex:"Two women are talking.",z:"有兩位女士在聊天。",kind:"字族"},
+{w:"female",m:"女性的；雌性的",ex:"The female cat is small.",z:"那隻母貓很小。",kind:"字族"},
+{w:"life",ipa:"/laɪf/",m:"生活；生命",ex:"Life is beautiful.",z:"生活很美好。",kind:"主字"},
+{w:"daily life",m:"日常生活",ex:"Music is part of my daily life.",z:"音樂是我日常生活的一部分。",kind:"搭配詞"},
+{w:"new life",m:"新生活",ex:"She started a new life here.",z:"她在這裡開始了新生活。",kind:"搭配詞"},
+{w:"live",m:"住；活著",ex:"I live in Chiayi.",z:"我住在嘉義。",kind:"字族"},
+{w:"alive",m:"活著的",ex:"The fish is still alive.",z:"這條魚還活著。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
