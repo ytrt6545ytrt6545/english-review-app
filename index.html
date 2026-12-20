@@ -145,7 +145,18 @@ const DAYS=[
 {w:"daily life",m:"日常生活",ex:"Music is part of my daily life.",z:"音樂是我日常生活的一部分。",kind:"搭配詞"},
 {w:"new life",m:"新生活",ex:"She started a new life here.",z:"她在這裡開始了新生活。",kind:"搭配詞"},
 {w:"live",m:"住；活著",ex:"I live in Chiayi.",z:"我住在嘉義。",kind:"字族"},
-{w:"alive",m:"活著的",ex:"The fish is still alive.",z:"這條魚還活著。",kind:"字族"}]}
+{w:"alive",m:"活著的",ex:"The fish is still alive.",z:"這條魚還活著。",kind:"字族"}]},
+{day:10,date:"2026-12-21",words:[
+{w:"child",ipa:"/tʃaɪld/",m:"小孩；孩子",ex:"The child is happy.",z:"這個孩子很開心。",kind:"主字"},
+{w:"young child",m:"小小孩",ex:"A young child needs love.",z:"小小孩需要愛。",kind:"搭配詞"},
+{w:"only child",m:"獨生子女",ex:"She is an only child.",z:"她是獨生女。",kind:"搭配詞"},
+{w:"children",m:"孩子們（child 的複數）",ex:"Children like to play.",z:"孩子們喜歡玩。",kind:"字族"},
+{w:"childhood",m:"童年",ex:"I had a happy childhood.",z:"我有個快樂的童年。",kind:"字族"},
+{w:"world",ipa:"/wɜːrld/",m:"世界",ex:"The world is big.",z:"世界很大。",kind:"主字"},
+{w:"around the world",m:"世界各地",ex:"People around the world love music.",z:"世界各地的人都喜歡音樂。",kind:"搭配詞"},
+{w:"new world",m:"新世界",ex:"Welcome to a new world.",z:"歡迎來到新世界。",kind:"搭配詞"},
+{w:"worldwide",m:"全世界的",ex:"It is a worldwide problem.",z:"這是全世界的問題。",kind:"字族"},
+{w:"world cup",m:"世界盃",ex:"I watch the World Cup.",z:"我看世界盃。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
