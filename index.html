@@ -156,7 +156,18 @@ const DAYS=[
 {w:"around the world",m:"世界各地",ex:"People around the world love music.",z:"世界各地的人都喜歡音樂。",kind:"搭配詞"},
 {w:"new world",m:"新世界",ex:"Welcome to a new world.",z:"歡迎來到新世界。",kind:"搭配詞"},
 {w:"worldwide",m:"全世界的",ex:"It is a worldwide problem.",z:"這是全世界的問題。",kind:"字族"},
-{w:"world cup",m:"世界盃",ex:"I watch the World Cup.",z:"我看世界盃。",kind:"字族"}]}
+{w:"world cup",m:"世界盃",ex:"I watch the World Cup.",z:"我看世界盃。",kind:"字族"}]},
+{day:11,date:"2026-12-23",words:[
+{w:"school",ipa:"/skuːl/",m:"學校",ex:"The school is near my home.",z:"學校在我家附近。",kind:"主字"},
+{w:"primary school",m:"小學",ex:"My child goes to primary school.",z:"我的小孩在上小學。",kind:"搭配詞"},
+{w:"school bag",m:"書包",ex:"Her school bag is red.",z:"她的書包是紅色的。",kind:"搭配詞"},
+{w:"schooling",m:"教育；上學",ex:"Schooling is important for children.",z:"教育對孩子很重要。",kind:"字族"},
+{w:"schoolmate",m:"同學",ex:"She is my schoolmate.",z:"她是我的同學。",kind:"字族"},
+{w:"state",ipa:"/steɪt/",m:"州；狀態；國家",ex:"California is a state in the United States.",z:"加州是美國的一個州。",kind:"主字"},
+{w:"state of mind",m:"心情；心境",ex:"Music can change your state of mind.",z:"音樂可以改變你的心情。",kind:"搭配詞"},
+{w:"United States",m:"美國",ex:"She lives in the United States.",z:"她住在美國。",kind:"搭配詞"},
+{w:"statement",m:"陳述；聲明",ex:"Please make a statement.",z:"請發表一項聲明。",kind:"字族"},
+{w:"statesman",m:"政治家",ex:"He is a famous statesman.",z:"他是一位有名的政治家。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
