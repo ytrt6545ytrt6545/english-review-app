@@ -113,12 +113,20 @@
 
   <div id="captionBox"><div id="caption"><span class="placeholder">字幕會顯示在這裡</span></div></div>
   <div id="volWrap"><div id="volBar"></div></div>
+  <div id="vadInfo" style="font-size:13px;color:var(--muted);margin:-6px 0 12px">音量 —／切句門檻 —（噪音底 —）</div>
 
   <div class="notice">
     <div class="row">
       <label class="chk"><input type="checkbox" id="chkCaption" checked> 開啟即時字幕（聲音送 Google 辨識）</label>
       <label class="chk"><input type="checkbox" id="chkEC"> 回音消除</label>
       <label class="chk"><input type="checkbox" id="chkNS"> 噪音抑制</label>
+      <label class="chk">切句靈敏度
+        <select id="selSens" style="font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px">
+          <option value="high">高（小聲也切）</option>
+          <option value="mid">中</option>
+          <option value="low">低（吵雜環境）</option>
+        </select>
+      </label>
       <span class="spacer"></span>
       <button class="small" id="btnChangeCode" type="button">更換上傳代碼</button>
     </div>
@@ -315,14 +323,51 @@ $("chkCaption").addEventListener("change", function(){
 var stream = null, audioCtx = null, analyser = null, rafId = null;
 var recorder = null, chunks = [], recMime = "", recExt = "webm";
 var listening = false, paused = false;
-var segStartAt = 0, segSpeech = false, segManual = false, inSpeech = false;
-var lastSpeechAt = 0, speechStartAt = 0, speechAccumMs = 0, lastFrameAt = 0;
+var segStartAt = 0, segSpeech = false, segManual = false;
+var lastLoudAt = 0, speechAccumMs = 0, lastFrameAt = 0;
 var finalizeAction = null; /* send | cancel | discard */
 var seq = 0;
-/* 2026-12-24 實測 90 秒切 17 句太碎：停頓 1.2→1.8 秒、最短句 1.5 秒、
-   雙門檻遲滯（開始講話門檻高、持續門檻低）避免音量抖動切句。 */
+/* 2026-12-24 實測 90 秒切 17 句太碎：停頓 1.2→1.8 秒、最短句 1.5 秒。
+   同日 GitHub Pages 版實測自動切段失效：舊遲滯邏輯只要 RMS 在
+   RMS_OFF 與 RMS_ON 之間就更新 lastSpeechAt，環境噪音（吃飯聲等）
+   讓停頓永遠不成立。改以「最後一次明顯講話音量」lastLoudAt 計停頓，
+   門檻以下噪音不延長；門檻自適應噪音底，吵雜環境自動提高。 */
 var SILENCE_MS = 1800, MIN_SEG_MS = 1500, MAX_SEG_MS = 60000, SILENT_RESTART_MS = 10000;
-var RMS_ON = 0.018, RMS_OFF = 0.010;
+var SENS = {
+  high: {base: 0.012, mult: 2.0},
+  mid:  {base: 0.018, mult: 2.5},
+  low:  {base: 0.028, mult: 3.5}
+};
+var LS_SENS = "avai_sensitivity";
+var sensitivity = "mid";
+try{
+  var savedSens = localStorage.getItem(LS_SENS);
+  if(savedSens && SENS[savedSens]) sensitivity = savedSens;
+}catch(e){}
+$("selSens").value = sensitivity;
+$("selSens").addEventListener("change", function(){
+  sensitivity = SENS[this.value] ? this.value : "mid";
+  try{ localStorage.setItem(LS_SENS, sensitivity); }catch(e){}
+});
+/* 噪音底估計：最近約 10 秒 RMS 取樣（每 100ms 一筆）的第 20 百分位，
+   講話片段只佔少數，不會把噪音底拉高太多。 */
+var noiseSamples = [], noiseFloor = 0, lastNoiseSampleAt = 0, lastVadInfoAt = 0;
+function currentThreshold(){
+  var s = SENS[sensitivity];
+  return Math.min(0.06, Math.max(s.base, noiseFloor * s.mult));
+}
+function updateNoiseFloor(rms, now){
+  if(now - lastNoiseSampleAt < 100) return;
+  lastNoiseSampleAt = now;
+  /* 明顯講話音量不進噪音取樣，否則一開始就講話會把噪音底
+     污染成講話音量、門檻飆高到講話都過不了。門檻兩倍以下的
+     環境噪音仍可取樣，吵雜環境學得到。 */
+  if(rms >= currentThreshold() * 2) return;
+  noiseSamples.push(rms);
+  if(noiseSamples.length > 100) noiseSamples.shift();
+  var sorted = noiseSamples.slice().sort(function(a, b){ return a - b; });
+  noiseFloor = sorted[Math.floor(sorted.length * 0.2)] || 0;
+}
 
 function pickMime(){
   var candidates = [
@@ -349,10 +394,10 @@ function clock(d){
 function startSegment(){
   if(!stream || paused) return;
   chunks = [];
-  segSpeech = false; segManual = false; inSpeech = false;
+  segSpeech = false; segManual = false;
   /* 不清字幕累積：上一句切句時已由 takeCaption() 取走，
      之後到的 final/interim 屬於這一句。 */
-  segStartAt = Date.now(); lastSpeechAt = 0; speechStartAt = 0;
+  segStartAt = Date.now(); lastLoudAt = 0;
   speechAccumMs = 0; lastFrameAt = 0;
   finalizeAction = null;
   var picked = pickMime();
@@ -400,19 +445,26 @@ function vadLoop(){
   $("volBar").style.width = Math.min(100, Math.round(rms * 400)) + "%";
   if(!listening || paused || !recorder || recorder.state !== "recording") return;
   var now = Date.now();
-  /* 遲滯：未講話時要超過 RMS_ON 才算開始；講話中低於 RMS_OFF 才算停，
-     中間地帶維持原狀態，音量在門檻附近抖動不會反覆切換。 */
-  if(!inSpeech && rms > RMS_ON){
-    inSpeech = true;
-    if(!segSpeech){ segSpeech = true; speechStartAt = now; }
-    lastSpeechAt = now;
-  } else if(inSpeech && rms < RMS_OFF){
-    inSpeech = false;
-    lastSpeechAt = now; /* 停頓從這一刻起算 */
-  } else if(inSpeech){
-    lastSpeechAt = now;
+  updateNoiseFloor(rms, now);
+  var threshold = currentThreshold();
+  if(now - lastVadInfoAt >= 250){
+    lastVadInfoAt = now;
+    $("vadInfo").textContent = "音量 " + rms.toFixed(3) +
+      "／切句門檻 " + threshold.toFixed(3) +
+      "（噪音底 " + noiseFloor.toFixed(3) + "）" +
+      (segSpeech && lastLoudAt ? "／停頓 " + ((now - lastLoudAt) / 1000).toFixed(1) + " 秒" : "");
   }
-  if(inSpeech && lastFrameAt) speechAccumMs += now - lastFrameAt;
+  /* 只有明顯講話音量（超過門檻）才更新 lastLoudAt；
+     門檻以下的環境噪音不延長停頓，停夠久一定切句。 */
+  var loud = rms > threshold;
+  if(loud){
+    segSpeech = true;
+    lastLoudAt = now;
+  }
+  /* 講話累積含字間短暫低音量（距上次明顯音量 300ms 內），
+     避免正常句子被誤判成短片段而多等一倍停頓。 */
+  if(segSpeech && lastLoudAt && now - lastLoudAt < 300 && lastFrameAt)
+    speechAccumMs += now - lastFrameAt;
   lastFrameAt = now;
   if(segManual){ /* 手動錄一句：等使用者按送出/取消，或到 60 秒上限自動送出 */
     if(now - segStartAt >= MAX_SEG_MS) finalizeSegment("send");
@@ -422,8 +474,7 @@ function vadLoop(){
      不急著切，多等一倍停頓時間，有人接著講就併入同一句，
      真的沒人接才送出，不會卡住。手動送出不受此限。 */
   var silenceNeed = speechAccumMs >= MIN_SEG_MS ? SILENCE_MS : SILENCE_MS * 2;
-  if(segSpeech && !inSpeech && lastSpeechAt &&
-     now - lastSpeechAt >= silenceNeed){
+  if(segSpeech && lastLoudAt && now - lastLoudAt >= silenceNeed){
     finalizeSegment("send");
   } else if(now - segStartAt >= MAX_SEG_MS){
     finalizeSegment(segSpeech ? "send" : "discard");
