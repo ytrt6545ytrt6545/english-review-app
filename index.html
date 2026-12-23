@@ -167,7 +167,18 @@ const DAYS=[
 {w:"state of mind",m:"心情；心境",ex:"Music can change your state of mind.",z:"音樂可以改變你的心情。",kind:"搭配詞"},
 {w:"United States",m:"美國",ex:"She lives in the United States.",z:"她住在美國。",kind:"搭配詞"},
 {w:"statement",m:"陳述；聲明",ex:"Please make a statement.",z:"請發表一項聲明。",kind:"字族"},
-{w:"statesman",m:"政治家",ex:"He is a famous statesman.",z:"他是一位有名的政治家。",kind:"字族"}]}
+{w:"statesman",m:"政治家",ex:"He is a famous statesman.",z:"他是一位有名的政治家。",kind:"字族"}]},
+{day:12,date:"2026-12-24",words:[
+{w:"family",ipa:"/ˈfæm.əl.i/",m:"家庭；家人",ex:"I love my family.",z:"我愛我的家人。",kind:"主字"},
+{w:"family member",m:"家人；家庭成員",ex:"Every family member helps at home.",z:"每位家人都在家裡幫忙。",kind:"搭配詞"},
+{w:"family time",m:"家庭時間",ex:"We enjoy family time on Sunday.",z:"我們喜歡星期日的家庭時間。",kind:"搭配詞"},
+{w:"familiar",m:"熟悉的",ex:"This song is familiar to me.",z:"這首歌我很熟悉。",kind:"字族"},
+{w:"family-friendly",m:"適合家庭的",ex:"This park is family-friendly.",z:"這個公園很適合家庭來玩。",kind:"字族"},
+{w:"student",ipa:"/ˈstuː.dənt/",m:"學生",ex:"She is a good student.",z:"她是個好學生。",kind:"主字"},
+{w:"college student",m:"大學生",ex:"He is a college student.",z:"他是大學生。",kind:"搭配詞"},
+{w:"student card",m:"學生證",ex:"Please show your student card.",z:"請出示你的學生證。",kind:"搭配詞"},
+{w:"study",m:"學習；研究",ex:"I study English every day.",z:"我每天學英文。",kind:"字族"},
+{w:"studio",m:"工作室；攝影棚",ex:"She works in a small studio.",z:"她在一間小工作室工作。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
