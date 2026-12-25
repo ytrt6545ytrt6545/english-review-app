@@ -189,7 +189,18 @@ const DAYS=[
 {w:"home country",m:"家鄉的國家；祖國",ex:"I miss my home country.",z:"我想念我的祖國。",kind:"搭配詞"},
 {w:"country road",m:"鄉間道路",ex:"We walked on a quiet country road.",z:"我們走在一條安靜的鄉間道路上。",kind:"搭配詞"},
 {w:"countryside",m:"鄉村地區",ex:"The countryside is green and quiet.",z:"鄉村地區綠意盎然又安靜。",kind:"字族"},
-{w:"countryman",m:"同胞",ex:"He is my countryman.",z:"他是我的同胞。",kind:"字族"}]}
+{w:"countryman",m:"同胞",ex:"He is my countryman.",z:"他是我的同胞。",kind:"字族"}],
+{day:14,date:"2026-12-26",words:[
+{w:"problem",ipa:"/ˈprɑː.bləm/",m:"問題；難題",ex:"We have a problem.",z:"我們有一個問題。",kind:"主字"},
+{w:"no problem",m:"沒問題",ex:"No problem. I can help you.",z:"沒問題，我可以幫你。",kind:"搭配詞"},
+{w:"solve a problem",m:"解決問題",ex:"We can solve a problem together.",z:"我們可以一起解決一個問題。",kind:"搭配詞"},
+{w:"problematic",m:"有問題的",ex:"This is a problematic plan.",z:"這是一個有問題的計畫。",kind:"字族"},
+{w:"problems",m:"問題（複數）",ex:"Many problems need time.",z:"很多問題需要時間。",kind:"字族"},
+{w:"hand",ipa:"/hænd/",m:"手；幫忙",ex:"Raise your hand.",z:"舉起你的手。",kind:"主字"},
+{w:"by hand",m:"用手；手工",ex:"She made it by hand.",z:"她用手做的。",kind:"搭配詞"},
+{w:"give me a hand",m:"幫我一下",ex:"Can you give me a hand?",z:"你可以幫我一下嗎？",kind:"搭配詞"},
+{w:"handful",m:"一把；少數",ex:"I have a handful of coins.",z:"我有一把硬幣。",kind:"字族"},
+{w:"handy",m:"方便的；順手的",ex:"This tool is handy.",z:"這個工具很方便。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
