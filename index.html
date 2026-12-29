@@ -200,7 +200,18 @@ const DAYS=[
 {w:"by hand",m:"用手；手工",ex:"She made it by hand.",z:"她用手做的。",kind:"搭配詞"},
 {w:"give me a hand",m:"幫我一下",ex:"Can you give me a hand?",z:"你可以幫我一下嗎？",kind:"搭配詞"},
 {w:"handful",m:"一把；少數",ex:"I have a handful of coins.",z:"我有一把硬幣。",kind:"字族"},
-{w:"handy",m:"方便的；順手的",ex:"This tool is handy.",z:"這個工具很方便。",kind:"字族"}]}
+{w:"handy",m:"方便的；順手的",ex:"This tool is handy.",z:"這個工具很方便。",kind:"字族"}]},
+{day:15,date:"2026-12-29",words:[
+{w:"part",ipa:"/pɑːrt/",m:"部分；零件",ex:"This is part of my life.",z:"這是我生活的一部分。",kind:"主字"},
+{w:"take part",m:"參加",ex:"I take part in the class.",z:"我參加這堂課。",kind:"搭配詞"},
+{w:"part of",m:"……的一部分",ex:"Music is part of my day.",z:"音樂是我一天的一部分。",kind:"搭配詞"},
+{w:"partly",m:"部分地",ex:"It is partly true.",z:"這部分是真的。",kind:"字族"},
+{w:"partner",m:"夥伴",ex:"She is my work partner.",z:"她是我的工作夥伴。",kind:"字族"},
+{w:"place",ipa:"/pleɪs/",m:"地方；地點",ex:"This is a nice place.",z:"這是個好地方。",kind:"主字"},
+{w:"take place",m:"發生；舉行",ex:"The class takes place on Wednesday.",z:"課程在星期三舉行。",kind:"搭配詞"},
+{w:"in place",m:"就位；到位",ex:"Everything is in place.",z:"一切都就位了。",kind:"搭配詞"},
+{w:"placed",m:"放置了",ex:"I placed the book on the table.",z:"我把書放在桌上。",kind:"字族"},
+{w:"placement",m:"放置；安置",ex:"The placement is good.",z:"放置的位置很好。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
