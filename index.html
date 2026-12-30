@@ -222,7 +222,18 @@ const DAYS=[
 {w:"last week",m:"上週",ex:"I was really busy last week.",z:"我上週真的很忙。",kind:"搭配詞"},
 {w:"this week",m:"這週",ex:"Are you free this week?",z:"你這週有空嗎？",kind:"搭配詞"},
 {w:"weekly",m:"每週的",ex:"We have a weekly meeting on Wednesday.",z:"我們每週三開會。",kind:"字族"},
-{w:"weekend",m:"週末",ex:"Have a good weekend!",z:"祝你週末愉快！",kind:"字族"}]}
+{w:"weekend",m:"週末",ex:"Have a good weekend!",z:"祝你週末愉快！",kind:"字族"}]},
+{day:17,date:"2026-12-31",words:[
+{w:"company",ipa:"/ˈkʌm.pə.ni/",m:"公司；陪伴",ex:"I work for a small company.",z:"我在一家小公司工作。",kind:"主字"},
+{w:"company meeting",m:"公司會議",ex:"We have a company meeting today.",z:"我們今天有一場公司會議。",kind:"搭配詞"},
+{w:"keep you company",m:"陪你",ex:"I'll keep you company.",z:"我陪你。",kind:"搭配詞"},
+{w:"companion",m:"夥伴；同伴",ex:"She is a good travel companion.",z:"她是很好的旅行夥伴。",kind:"字族"},
+{w:"accompany",m:"陪同",ex:"Can you accompany me to the store?",z:"你可以陪我去商店嗎？",kind:"字族"},
+{w:"system",ipa:"/ˈsɪs.təm/",m:"系統",ex:"The system is down right now.",z:"系統現在掛了。",kind:"主字"},
+{w:"computer system",m:"電腦系統",ex:"Our computer system is very slow today.",z:"我們的電腦系統今天很慢。",kind:"搭配詞"},
+{w:"sound system",m:"音響系統",ex:"The sound system sounds great.",z:"這套音響系統聽起來很棒。",kind:"搭配詞"},
+{w:"systematic",m:"有系統的",ex:"We need a systematic way to do this.",z:"我們需要一個有系統的做法。",kind:"字族"},
+{w:"ecosystem",m:"生態系",ex:"We need to protect the ecosystem.",z:"我們需要保護生態系。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
