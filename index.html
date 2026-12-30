@@ -211,7 +211,18 @@ const DAYS=[
 {w:"take place",m:"發生；舉行",ex:"The class takes place on Wednesday.",z:"課程在星期三舉行。",kind:"搭配詞"},
 {w:"in place",m:"就位；到位",ex:"Everything is in place.",z:"一切都就位了。",kind:"搭配詞"},
 {w:"placed",m:"放置了",ex:"I placed the book on the table.",z:"我把書放在桌上。",kind:"字族"},
-{w:"placement",m:"放置；安置",ex:"The placement is good.",z:"放置的位置很好。",kind:"字族"}]}
+{w:"placement",m:"放置；安置",ex:"The placement is good.",z:"放置的位置很好。",kind:"字族"}]},
+{day:16,date:"2026-12-30",words:[
+{w:"case",ipa:"/keɪs/",m:"情況；案例",ex:"Just in case, bring an umbrella.",z:"以防萬一，帶把傘吧。",kind:"主字"},
+{w:"in case",m:"以防萬一",ex:"Bring a jacket in case it gets cold.",z:"帶件外套，以防變冷。",kind:"搭配詞"},
+{w:"in that case",m:"那樣的話",ex:"In that case, I'll stay home.",z:"那樣的話，我就待在家。",kind:"搭配詞"},
+{w:"case study",m:"案例研究",ex:"We looked at a case study at work.",z:"我們在工作上看了一個案例研究。",kind:"字族"},
+{w:"suitcase",m:"行李箱",ex:"My suitcase is too heavy.",z:"我的行李箱太重了。",kind:"字族"},
+{w:"week",ipa:"/wiːk/",m:"一週；星期",ex:"See you next week.",z:"下週見。",kind:"主字"},
+{w:"last week",m:"上週",ex:"I was really busy last week.",z:"我上週真的很忙。",kind:"搭配詞"},
+{w:"this week",m:"這週",ex:"Are you free this week?",z:"你這週有空嗎？",kind:"搭配詞"},
+{w:"weekly",m:"每週的",ex:"We have a weekly meeting on Wednesday.",z:"我們每週三開會。",kind:"字族"},
+{w:"weekend",m:"週末",ex:"Have a good weekend!",z:"祝你週末愉快！",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
