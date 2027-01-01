@@ -244,7 +244,18 @@ const DAYS=[
 {w:"ask a question",m:"問問題",ex:"Can I ask a question?",z:"我可以問一個問題嗎？",kind:"搭配詞"},
 {w:"good question",m:"好問題",ex:"That's a good question.",z:"那是個好問題。",kind:"搭配詞"},
 {w:"questionnaire",m:"問卷",ex:"Please fill out this questionnaire.",z:"請填這份問卷。",kind:"字族"},
-{w:"questioning",m:"質疑；詢問",ex:"He kept questioning my plan.",z:"他一直質疑我的計畫。",kind:"字族"}]}
+{w:"questioning",m:"質疑；詢問",ex:"He kept questioning my plan.",z:"他一直質疑我的計畫。",kind:"字族"}]},
+{day:19,date:"2027-01-02",words:[
+{w:"government",ipa:"/ˈɡʌv.ərn.mənt/",m:"政府",ex:"The government will help families this year.",z:"政府今年會幫助家庭。",kind:"主字"},
+{w:"government office",m:"政府機關",ex:"I need to go to the government office tomorrow.",z:"我明天需要去政府機關。",kind:"搭配詞"},
+{w:"government website",m:"政府網站",ex:"You can check it on the government website.",z:"你可以在政府網站上查。",kind:"搭配詞"},
+{w:"governor",m:"州長；首長",ex:"The governor spoke on TV last night.",z:"州長昨晚在電視上發表談話。",kind:"字族"},
+{w:"govern",m:"治理；管理",ex:"Good leaders govern with care.",z:"好的領導者會用心治理。",kind:"字族"},
+{w:"number",ipa:"/ˈnʌm.bər/",m:"數字；號碼",ex:"Can I have your phone number?",z:"我可以要你的電話號碼嗎？",kind:"主字"},
+{w:"phone number",m:"電話號碼",ex:"Please write down your phone number.",z:"請寫下你的電話號碼。",kind:"搭配詞"},
+{w:"a number of",m:"許多；一些",ex:"A number of people came today.",z:"今天來了許多人。",kind:"搭配詞"},
+{w:"numeric",m:"數字的",ex:"Please enter the numeric code.",z:"請輸入數字代碼。",kind:"字族"},
+{w:"numerous",m:"許多的",ex:"There are numerous choices here.",z:"這裡有許多選擇。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
