@@ -233,7 +233,18 @@ const DAYS=[
 {w:"computer system",m:"電腦系統",ex:"Our computer system is very slow today.",z:"我們的電腦系統今天很慢。",kind:"搭配詞"},
 {w:"sound system",m:"音響系統",ex:"The sound system sounds great.",z:"這套音響系統聽起來很棒。",kind:"搭配詞"},
 {w:"systematic",m:"有系統的",ex:"We need a systematic way to do this.",z:"我們需要一個有系統的做法。",kind:"字族"},
-{w:"ecosystem",m:"生態系",ex:"We need to protect the ecosystem.",z:"我們需要保護生態系。",kind:"字族"}]}
+{w:"ecosystem",m:"生態系",ex:"We need to protect the ecosystem.",z:"我們需要保護生態系。",kind:"字族"}]},
+{day:18,date:"2027-01-01",words:[
+{w:"program",ipa:"/ˈproʊ.ɡræm/",m:"節目；電腦程式",ex:"I need to install this program on my computer.",z:"我需要在電腦上安裝這個程式。",kind:"主字"},
+{w:"computer program",m:"電腦程式",ex:"This computer program is easy to use.",z:"這個電腦程式很好用。",kind:"搭配詞"},
+{w:"TV program",m:"電視節目",ex:"My favorite TV program is on tonight.",z:"我最喜歡的電視節目今晚播出。",kind:"搭配詞"},
+{w:"programmer",m:"程式設計師",ex:"She is a computer programmer.",z:"她是電腦程式設計師。",kind:"字族"},
+{w:"programming",m:"寫程式；程式設計",ex:"I'm learning programming.",z:"我正在學寫程式。",kind:"字族"},
+{w:"question",ipa:"/ˈkwes.tʃən/",m:"問題",ex:"I have a question.",z:"我有一個問題。",kind:"主字"},
+{w:"ask a question",m:"問問題",ex:"Can I ask a question?",z:"我可以問一個問題嗎？",kind:"搭配詞"},
+{w:"good question",m:"好問題",ex:"That's a good question.",z:"那是個好問題。",kind:"搭配詞"},
+{w:"questionnaire",m:"問卷",ex:"Please fill out this questionnaire.",z:"請填這份問卷。",kind:"字族"},
+{w:"questioning",m:"質疑；詢問",ex:"He kept questioning my plan.",z:"他一直質疑我的計畫。",kind:"字族"}]}
 ];
 const ALL=DAYS.flatMap(d=>d.words.map(x=>({...x,day:d.day,date:d.date})));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
